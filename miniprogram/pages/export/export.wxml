@@ -1,0 +1,122 @@
+<view class="page export-page">
+  <block wx:if="{{ready && hasData}}">
+    <view class="export-head">
+      <view class="eyebrow export-eyebrow">EXPORT TO EXCEL</view>
+      <view class="export-title display">把理好的账，</view>
+      <view class="export-title display export-title-second">带走。</view>
+      <view class="export-intro">生成一份真正的 .xlsx 工作簿。电脑 Excel、手机 WPS 都能打开。</view>
+    </view>
+
+    <view class="file-hero">
+      <view class="file-orbit file-orbit-one"></view>
+      <view class="file-orbit file-orbit-two"></view>
+      <view class="file-badge">
+        <view class="file-badge-lines">
+          <view class="file-badge-line file-badge-line-long"></view>
+          <view class="file-badge-line"></view>
+        </view>
+        <text class="file-badge-text">XLSX</text>
+      </view>
+      <view class="file-main">
+        <view class="file-label">Excel 工作簿</view>
+        <view class="file-name">{{fileName}}</view>
+        <view class="file-meta">2 个工作表 · 分类明细 + 分类汇总</view>
+      </view>
+    </view>
+
+    <view class="scope-card card">
+      <view class="scope-head">
+        <view>
+          <view class="section-kicker">导出范围</view>
+          <view class="scope-title display">想带走哪些账？</view>
+        </view>
+        <view class="scope-instock"><text class="scope-instock-num num">{{totalCount}}</text><text> 笔在库</text></view>
+      </view>
+      <view class="scope-list">
+        <view
+          wx:for="{{scopes}}"
+          wx:key="id"
+          class="scope-option {{selectedScope === item.id ? 'is-selected' : ''}} {{item.enabled ? '' : 'is-disabled'}}"
+          data-id="{{item.id}}"
+          bindtap="onSelectScope"
+          hover-class="{{item.enabled ? 'tap-dim' : 'none'}}"
+        >
+          <view class="scope-radio"><view class="scope-radio-dot"></view></view>
+          <view class="scope-main">
+            <view class="scope-name">{{item.title}}</view>
+            <view class="scope-desc">{{item.desc}}</view>
+          </view>
+          <text class="scope-count num">{{item.count}} 笔</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="contents-card card">
+      <view class="section-kicker">工作簿里有什么</view>
+      <view class="sheet-row">
+        <view class="sheet-tag tone-teal">分类明细</view>
+        <view class="sheet-info">
+          <view class="sheet-title">{{selectedCount}} 行交易明细</view>
+          <view class="sheet-desc">交易日期、时间、类型、对方、商品、收支、金额、支付方式、状态、分类、备注、交易单号、商户单号。</view>
+        </view>
+      </view>
+      <view class="sheet-divider"></view>
+      <view class="sheet-row">
+        <view class="sheet-tag tone-amber">分类汇总</view>
+        <view class="sheet-info">
+          <view class="sheet-title">每个分类的账单小结</view>
+          <view class="sheet-desc">笔数、支出、收入、不计收支、收支净额，最后一行是合计。</view>
+        </view>
+      </view>
+      <view class="contents-note">
+        <view class="contents-note-mark">✓</view>
+        <text>金额是真正的数字单元格，可以在 Excel 里直接求和、筛选、做透视表；文字以 = 开头也会按普通文字保存。</text>
+      </view>
+    </view>
+
+    <view class="export-actions">
+      <button
+        class="btn btn-primary btn-block export-primary"
+        bindtap="exportAndOpen"
+        loading="{{exporting}}"
+        disabled="{{!canExport || exporting}}"
+        hover-class="btn-primary-hover"
+      >{{exporting ? '正在生成表格…' : '导出并打开 .xlsx'}}</button>
+      <view class="export-tip">打开后点右上角 … 可转发到聊天或保存。首次打开可能需要几秒。</view>
+      <button
+        wx:if="{{canShare}}"
+        class="btn btn-ghost btn-block export-share"
+        bindtap="shareToChat"
+        disabled="{{!canExport || exporting}}"
+        hover-class="tap-dim"
+      >直接发送到微信聊天</button>
+      <view wx:else class="export-no-share">当前微信版本不支持从导出页直接转发，请使用上面的“导出并打开 .xlsx”。</view>
+    </view>
+
+    <view class="export-privacy">
+      <view class="export-privacy-mark">↗</view>
+      <view class="export-privacy-main">
+        <view class="export-privacy-title">文件只在本机生成</view>
+        <view class="export-privacy-copy">不上传、不经过服务器。每次导出都会更新本机的《{{fileName}}》，旧的那份会被覆盖；需要多份时，请先把发送出去的文件另存或改名。</view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{ready && !hasData}}">
+    <view class="export-empty card">
+      <view class="export-empty-art">
+        <view class="empty-file empty-file-back"></view>
+        <view class="empty-file empty-file-front">
+          <view class="empty-file-badge">XLSX</view>
+          <view class="empty-file-line empty-file-line-long"></view>
+          <view class="empty-file-line"></view>
+          <view class="empty-file-line empty-file-line-short"></view>
+        </view>
+      </view>
+      <view class="eyebrow export-empty-eyebrow">NOTHING TO EXPORT YET</view>
+      <view class="export-empty-title display">还没有可以带走的账。</view>
+      <view class="export-empty-copy">先导入一份微信支付个人账单并分好类，再回来导出 Excel。分类结果会跟着账单一起写进工作簿。</view>
+      <button class="btn btn-primary btn-block" bindtap="goImport" hover-class="btn-primary-hover">去导入账单</button>
+    </view>
+  </block>
+</view>

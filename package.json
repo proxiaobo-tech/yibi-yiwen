@@ -1,0 +1,12 @@
+{
+  "name": "yibi-yiwen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "一笔一问：微信支付个人账单的本地逐笔分类微信小程序",
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/format.test.js tests/parser.test.js tests/store.test.js tests/xlsx.test.js",
+    "check": "node scripts/check-project.mjs",
+    "build:preview": "node scripts/build-preview.mjs",
+    "preview:smoke": "node scripts/preview-smoke.mjs"
+  }
+}

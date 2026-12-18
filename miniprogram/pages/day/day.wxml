@@ -1,0 +1,79 @@
+<view class="page day-page">
+  <block wx:if="{{ready && !isEmpty && summary}}">
+    <view class="day-head">
+      <view>
+        <view class="eyebrow day-eyebrow">DAILY LEDGER</view>
+        <view class="day-heading display">{{summary._dateTitle}}</view>
+        <view class="day-subhead">{{summary._fullDateLabel}}</view>
+      </view>
+      <view class="day-count-seal">
+        <text class="day-count-num display num">{{summary._count}}</text>
+        <text class="day-count-label">笔</text>
+      </view>
+    </view>
+
+    <view class="day-summary card">
+      <view class="day-summary-row">
+        <view class="day-stat day-stat-first">
+          <view class="day-stat-label">支出</view>
+          <view class="day-stat-value display num">{{summary._expense}}</view>
+        </view>
+        <view class="day-stat">
+          <view class="day-stat-label">收入</view>
+          <view class="day-stat-value day-stat-income display num">{{summary._income}}</view>
+        </view>
+      </view>
+      <view class="day-summary-bottom">
+        <view class="day-progress-main">
+          <view class="day-progress-track">
+            <view class="day-progress-fill {{summary._isComplete ? 'day-progress-fill-done' : ''}}" style="width: {{summary._progress}}%;"></view>
+          </view>
+          <text class="day-progress-text">{{summary._isComplete ? '全部已归类' : '已归类 ' + summary._classifiedCount + ' / ' + summary._count + ' 笔'}}</text>
+        </view>
+        <button wx:if="{{hasPending}}" class="btn btn-primary btn-small day-review-btn" bindtap="startReview" hover-class="btn-primary-hover">逐笔分类 · {{pendingCount}}</button>
+        <button wx:else class="btn btn-soft btn-small day-review-btn" bindtap="editReview" hover-class="tap-dim">逐笔复查</button>
+      </view>
+    </view>
+
+    <view class="section-head day-list-head">
+      <view class="section-title display">当天的每一笔</view>
+      <text class="day-list-hint">点一笔可修改</text>
+    </view>
+
+    <view class="tx-list card">
+      <view
+        wx:for="{{transactions}}"
+        wx:key="id"
+        class="tx-row"
+        data-id="{{item.id}}"
+        bindtap="onTapTx"
+        hover-class="row-pressed"
+      >
+        <view class="tx-time">{{item._time}}</view>
+        <view class="tx-body">
+          <view class="tx-title">{{item._title}}</view>
+          <view class="tx-sub">{{item._subtitle}} · {{item._payMethod}}</view>
+          <view class="tx-refund" wx:if="{{item._isRefund}}">{{item._status}}</view>
+        </view>
+        <view class="tx-right">
+          <view class="tx-amount tx-amount-{{item.direction}} num">{{item._amount}}</view>
+          <view class="tx-cat {{item._isPending ? 'tx-cat-pending' : 'tone-' + item._categoryColor}}">
+            <text wx:if="{{!item._isPending}}" class="tx-cat-icon">{{item._categoryIcon}}</text>
+            <text>{{item._categoryName}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="day-note">收入、支出、不计收支按微信账单原字段归类。退款也会作为单独一笔保留。</view>
+  </block>
+
+  <block wx:if="{{ready && isEmpty}}">
+    <view class="day-empty card">
+      <view class="day-empty-art">≋</view>
+      <view class="day-empty-title display">这一天没有账单。</view>
+      <view class="day-empty-copy">可能是日期不正确，或者之前的账单记录已被清空。可以回首页，或重新导入账单。</view>
+      <button class="btn btn-primary btn-block" bindtap="goHome">回到今日</button>
+      <button class="btn btn-ghost btn-block day-empty-second" bindtap="goImport">去导入账单</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,163 @@
+<view class="page home">
+  <view class="masthead">
+    <view class="brand">
+      <view class="brand-mark">
+        <view class="brand-mark-ring"></view>
+        <view class="brand-mark-dot"></view>
+      </view>
+      <text class="brand-name display">一笔一问</text>
+    </view>
+    <view class="import-pill" bindtap="goImport" hover-class="tap-dim">
+      <text class="import-plus">＋</text>
+      <text>导入账单</text>
+    </view>
+  </view>
+
+  <view class="hero-intro">
+    <view class="date-line">{{dateHeadline}}</view>
+    <view class="greeting display">{{greeting}}。</view>
+  </view>
+
+  <block wx:if="{{ready && !hasData}}">
+    <view class="welcome card">
+      <view class="welcome-art">
+        <view class="art-orbit art-orbit-one"></view>
+        <view class="art-orbit art-orbit-two"></view>
+        <view class="art-question display">问</view>
+        <view class="art-dot art-dot-one"></view>
+        <view class="art-dot art-dot-two"></view>
+      </view>
+      <view class="eyebrow welcome-eyebrow">WELCOME</view>
+      <view class="welcome-title display">让每一笔，</view>
+      <view class="welcome-title display welcome-title-second">都被认真想过。</view>
+      <view class="welcome-copy">导入微信支付官方导出的个人账单。我会按天收好，并在你打开小程序时，一笔一笔问你怎么归类。</view>
+      <button class="btn btn-primary btn-block welcome-btn" bindtap="goImport" hover-class="btn-primary-hover">导入第一份账单</button>
+      <view class="welcome-foot">只在本机解析 · 不上传 · 不读取微信</view>
+    </view>
+
+    <view class="how card">
+      <view class="section-kicker">三步开始</view>
+      <view class="how-title display">把账单交给我</view>
+      <view class="how-step">
+        <view class="how-num display num">01</view>
+        <view class="how-main">
+          <view class="how-step-title">在微信里申请导出</view>
+          <view class="how-step-copy">我 → 服务 → 钱包 → 账单 → 右上角 … → 下载账单 → 用于个人对账</view>
+        </view>
+      </view>
+      <view class="how-step">
+        <view class="how-num display num">02</view>
+        <view class="how-main">
+          <view class="how-step-title">把 .xlsx 或 .csv 发给自己</view>
+          <view class="how-step-copy">推荐接收方式选“微信支付”；若从邮箱收到带密码压缩包，请先在电脑解压后再转发。</view>
+        </view>
+      </view>
+      <view class="how-step how-step-last">
+        <view class="how-num display num">03</view>
+        <view class="how-main">
+          <view class="how-step-title">回到这里，选择文件导入</view>
+          <view class="how-step-copy">导入完成后，打开小程序就会开始逐笔询问。分类目录随时可以自己改。</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{ready && hasData}}">
+    <view class="hero">
+      <view class="hero-glow"></view>
+      <view class="hero-orbit hero-orbit-one"></view>
+      <view class="hero-orbit hero-orbit-two"></view>
+      <view class="hero-orbit hero-orbit-three"></view>
+      <view class="hero-top">
+        <text class="hero-eyebrow">{{hasPending ? '待你回答' : '已经理清'}}</text>
+        <text class="hero-date">{{todayHasData ? '今日 · ' + todayDecor._count + ' 笔' : '共 ' + totalDays + ' 天记录'}}</text>
+      </view>
+      <view class="hero-main">
+        <view class="hero-count-row" wx:if="{{hasPending}}">
+          <text class="hero-count display num">{{pendingCount}}</text>
+          <text class="hero-unit">笔</text>
+        </view>
+        <view class="hero-check" wx:else>
+          <view class="hero-check-inner">✓</view>
+        </view>
+        <view class="hero-title display">{{heroTitle}}</view>
+        <view class="hero-copy">{{heroSub}}</view>
+      </view>
+      <view class="hero-foot" wx:if="{{hasPending}}">
+        <view class="hero-amount">
+          <text class="hero-amount-label">待分类金额</text>
+          <text class="hero-amount-value num">{{pendingCentsText}}</text>
+        </view>
+        <button class="btn hero-btn" bindtap="goReview" hover-class="hero-btn-hover">开始逐笔分类 <text class="hero-arrow">→</text></button>
+      </view>
+    </view>
+
+    <view class="today-card card" wx:if="{{todayHasData}}">
+      <view class="today-head">
+        <view>
+          <view class="section-kicker">今天的账单</view>
+          <view class="today-date">{{todayDecor._fullDateLabel}}</view>
+        </view>
+        <view class="today-seal">今日</view>
+      </view>
+      <view class="today-grid">
+        <view class="stat stat-first">
+          <view class="stat-label">支出</view>
+          <view class="stat-value display num">{{todayDecor._expense}}</view>
+        </view>
+        <view class="stat">
+          <view class="stat-label">收入</view>
+          <view class="stat-value display num stat-income">{{todayDecor._income}}</view>
+        </view>
+        <view class="stat">
+          <view class="stat-label">待分类</view>
+          <view class="stat-value display num {{todayDecor._pendingCount ? 'stat-pending' : 'stat-clear'}}">{{todayDecor._pendingCount}}</view>
+        </view>
+      </view>
+      <view class="today-progress" wx:if="{{todayDecor._pendingCount}}">
+        <view class="today-progress-track"><view class="today-progress-fill" style="width: {{todayDecor._progress}}%;"></view></view>
+        <text class="today-progress-text">已理清 {{todayDecor._classifiedCount}} / {{todayDecor._count}} 笔</text>
+      </view>
+    </view>
+
+    <view class="today-empty card" wx:elif="{{latestDay}}" bindtap="goImport" hover-class="tap-dim">
+      <view class="today-empty-mark">···</view>
+      <view class="today-empty-main">
+        <view class="section-kicker">今天</view>
+        <view class="today-empty-title">今天还没有导入记录</view>
+        <view class="today-empty-copy">最近的一份是 {{latestDay._dateTitle}}，共 {{latestDay._count}} 笔。</view>
+      </view>
+      <view class="today-empty-arrow">›</view>
+    </view>
+
+    <view class="section-head recent-head">
+      <view class="section-title display">最近的日子</view>
+      <view class="section-link" bindtap="goBills">全部账单 →</view>
+    </view>
+    <view class="recent-list card">
+      <view
+        wx:for="{{recentDays}}"
+        wx:key="date"
+        class="day-row"
+        data-date="{{item.date}}"
+        bindtap="goDay"
+        hover-class="row-pressed"
+      >
+        <view class="day-date">
+          <text class="day-num display num">{{item._dayNumber}}</text>
+          <text class="day-week">{{item._weekday}}</text>
+        </view>
+        <view class="day-main">
+          <view class="day-title">{{item._dateTitle}}<text wx:if="{{item._pendingCount}}" class="day-pending-dot"></text></view>
+          <view class="day-meta">{{item._count}} 笔 · 支出 {{item._expense}}{{item.incomeCents > 0 ? ' · 收入 ' + item._income : ''}}</view>
+        </view>
+        <view class="day-side">
+          <view wx:if="{{item._pendingCount}}" class="day-badge day-badge-pending">待分 {{item._pendingCount}}</view>
+          <view wx:else class="day-badge day-badge-done">已理清</view>
+          <text class="day-arrow">›</text>
+        </view>
+      </view>
+    </view>
+    <view class="data-note">账单只保存在本机微信缓存中，不会上传。</view>
+  </block>
+</view>

@@ -1,0 +1,25 @@
+{
+  "description": "一笔一问：把微信支付个人账单导入本机，按天逐笔询问分类。",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "coverView": true,
+    "showShadowRootInWxmlPanel": true,
+    "packNpmManually": false,
+    "ignoreUploadUnusedFiles": true,
+    "compileHotReLoad": true,
+    "useStaticServer": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "yibi-yiwen",
+  "miniprogramRoot": "miniprogram/",
+  "condition": {}
+}

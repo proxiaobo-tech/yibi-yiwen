@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/bills/bills",
+    "pages/categories/categories",
+    "pages/import/import",
+    "pages/export/export",
+    "pages/review/review",
+    "pages/day/day"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F4F0E6",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "一笔一问",
+    "backgroundColor": "#F4F0E6",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#90978F",
+    "selectedColor": "#1B6B56",
+    "backgroundColor": "#FFFCF5",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "今日",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/bills/bills",
+        "text": "账单",
+        "iconPath": "assets/tab-bills.png",
+        "selectedIconPath": "assets/tab-bills-active.png"
+      },
+      {
+        "pagePath": "pages/categories/categories",
+        "text": "分类",
+        "iconPath": "assets/tab-cats.png",
+        "selectedIconPath": "assets/tab-cats-active.png"
+      },
+      {
+        "pagePath": "pages/import/import",
+        "text": "导入",
+        "iconPath": "assets/tab-import.png",
+        "selectedIconPath": "assets/tab-import-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

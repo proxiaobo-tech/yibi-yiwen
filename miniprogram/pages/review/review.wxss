@@ -1,0 +1,522 @@
+.review {
+  padding-top: 22rpx;
+}
+
+.review-top {
+  padding: 0 4rpx;
+}
+
+.progress-row {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.review-step {
+  color: #40554B;
+  font-size: 26rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.review-step-num {
+  color: #C26749;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.review-later {
+  color: #758378;
+  font-size: 25rpx;
+  padding: 12rpx 0 12rpx 28rpx;
+}
+
+.progress-track {
+  background: #E4DDCF;
+  border-radius: 999rpx;
+  height: 8rpx;
+  margin-top: 18rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #C97453 0%, #DDA253 100%);
+  border-radius: 999rpx;
+  height: 8rpx;
+  transition: width 0.2s ease;
+}
+
+.scope-row {
+  align-items: center;
+  color: #8A9286;
+  display: flex;
+  font-size: 23rpx;
+  margin-top: 16rpx;
+}
+
+.scope-label {
+  color: #64756B;
+  font-weight: 600;
+}
+
+.scope-dot {
+  margin: 0 12rpx;
+  opacity: 0.6;
+}
+
+.scope-hint {
+  color: #92998E;
+}
+
+.receipt {
+  border-radius: 42rpx;
+  box-shadow: 0 24rpx 56rpx rgba(55, 44, 20, 0.1);
+  margin-top: 28rpx;
+  padding: 34rpx 34rpx 30rpx;
+  position: relative;
+}
+
+.receipt-top {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.type-chip {
+  background: #F1ECE0;
+  border-radius: 999rpx;
+  color: #657168;
+  font-size: 22rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  padding: 8rpx 20rpx;
+}
+
+.receipt-time {
+  color: #8B9186;
+  font-size: 23rpx;
+}
+
+.receipt-merchant {
+  color: #1A342A;
+  font-size: 43rpx;
+  letter-spacing: 1rpx;
+  line-height: 1.4;
+  margin-top: 30rpx;
+  overflow-wrap: break-word;
+  text-align: center;
+}
+
+.receipt-goods {
+  color: #899187;
+  font-size: 25rpx;
+  margin-top: 6rpx;
+  overflow-wrap: break-word;
+  text-align: center;
+}
+
+.receipt-amount {
+  align-items: baseline;
+  color: #17392E;
+  display: flex;
+  justify-content: center;
+  margin-top: 20rpx;
+  white-space: nowrap;
+}
+
+.amount-sign {
+  color: #C5694A;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 60rpx;
+  font-weight: 600;
+  line-height: 1;
+  margin-right: 8rpx;
+}
+
+.amount-income .amount-sign {
+  color: #1B6B56;
+}
+
+.amount-currency {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 42rpx;
+  font-weight: 600;
+  margin-right: 6rpx;
+}
+
+.amount-number {
+  font-size: 94rpx;
+  letter-spacing: -2rpx;
+  line-height: 1;
+}
+
+.direction-wrap {
+  margin-top: 16rpx;
+  text-align: center;
+}
+
+.direction-pill {
+  border-radius: 999rpx;
+  display: inline-block;
+  font-size: 22rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  padding: 7rpx 22rpx;
+}
+
+.direction-expense {
+  background: #FBEBE1;
+  color: #A94C30;
+}
+
+.direction-income {
+  background: #E3F0E8;
+  color: #1B6B56;
+}
+
+.direction-neutral {
+  background: #ECEBE1;
+  color: #687168;
+}
+
+.receipt-divider {
+  background: #EAE3D5;
+  height: 2rpx;
+  margin: 32rpx -34rpx 26rpx;
+  position: relative;
+}
+
+.notch {
+  background: #F4F0E6;
+  border-radius: 50%;
+  height: 32rpx;
+  position: absolute;
+  top: -15rpx;
+  width: 32rpx;
+}
+
+.notch-left {
+  left: -16rpx;
+}
+
+.notch-right {
+  right: -16rpx;
+}
+
+.receipt-fields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.receipt-field {
+  margin-bottom: 22rpx;
+  width: 47%;
+}
+
+.receipt-field-wide {
+  width: 100%;
+}
+
+.receipt-field:last-child {
+  margin-bottom: 0;
+}
+
+.field-label {
+  color: #969B8F;
+  display: block;
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+}
+
+.field-value {
+  color: #3B5147;
+  display: block;
+  font-size: 27rpx;
+  line-height: 1.55;
+  margin-top: 2rpx;
+  overflow-wrap: break-word;
+}
+
+.field-value-num {
+  letter-spacing: 1rpx;
+}
+
+.ask-block {
+  margin: 44rpx 6rpx 26rpx;
+}
+
+.ask-title {
+  color: #18382F;
+  font-size: 43rpx;
+  line-height: 1.35;
+  letter-spacing: 1rpx;
+}
+
+.ask-hint {
+  color: #868F84;
+  font-size: 24rpx;
+  line-height: 1.7;
+  margin-top: 10rpx;
+}
+
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.category-option {
+  align-items: center;
+  border-radius: 28rpx;
+  display: flex;
+  margin-bottom: 18rpx;
+  min-height: 100rpx;
+  padding: 16rpx 20rpx;
+  position: relative;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  width: calc(50% - 9rpx);
+}
+
+.category-emoji {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  display: flex;
+  flex-shrink: 0;
+  font-size: 36rpx;
+  height: 62rpx;
+  justify-content: center;
+  line-height: 1;
+  margin-right: 14rpx;
+  width: 62rpx;
+}
+
+.category-name {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.35;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.category-check {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+  display: flex;
+  flex-shrink: 0;
+  font-size: 22rpx;
+  font-weight: 700;
+  height: 38rpx;
+  justify-content: center;
+  margin-left: 8rpx;
+  width: 38rpx;
+}
+
+.category-option.is-current,
+.category-option.is-picked {
+  box-shadow: inset 0 0 0 4rpx currentColor;
+}
+
+.category-option.is-picked {
+  opacity: 0.8;
+  transform: scale(0.975);
+}
+
+.review-actions {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14rpx;
+  padding: 0 10rpx;
+}
+
+.action-prev,
+.action-skip {
+  align-items: center;
+  color: #566B60;
+  display: flex;
+  font-size: 27rpx;
+  min-height: 80rpx;
+  padding: 12rpx 6rpx;
+}
+
+.action-skip {
+  color: #8B9389;
+}
+
+.action-prev.is-disabled {
+  opacity: 0.3;
+}
+
+.action-arrow {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34rpx;
+  line-height: 1;
+  margin-right: 10rpx;
+}
+
+.review-footnote {
+  color: #A2A69B;
+  font-size: 22rpx;
+  line-height: 1.6;
+  margin-top: 12rpx;
+  padding-bottom: 24rpx;
+  text-align: center;
+}
+
+/* 完成页 */
+.complete-card {
+  margin-top: 28rpx;
+  padding: 56rpx 38rpx 40rpx;
+  text-align: center;
+}
+
+.complete-art {
+  height: 220rpx;
+  margin: 0 auto 22rpx;
+  position: relative;
+  width: 220rpx;
+}
+
+.complete-orbit {
+  border: 2rpx solid rgba(27, 107, 86, 0.11);
+  border-radius: 50%;
+  position: absolute;
+}
+
+.complete-orbit-one {
+  height: 220rpx;
+  left: 0;
+  top: 0;
+  width: 220rpx;
+}
+
+.complete-orbit-two {
+  border-color: rgba(27, 107, 86, 0.07);
+  height: 286rpx;
+  left: -33rpx;
+  top: -33rpx;
+  width: 286rpx;
+}
+
+.complete-check {
+  align-items: center;
+  background: #1B6B56;
+  border-radius: 50%;
+  box-shadow: 0 18rpx 34rpx rgba(27, 107, 86, 0.25);
+  color: #F7D985;
+  display: flex;
+  font-size: 88rpx;
+  font-weight: 700;
+  height: 144rpx;
+  justify-content: center;
+  left: 38rpx;
+  line-height: 1;
+  position: absolute;
+  top: 38rpx;
+  width: 144rpx;
+}
+
+.complete-spark {
+  background: #E18C64;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.complete-spark-one {
+  height: 18rpx;
+  right: 14rpx;
+  top: 30rpx;
+  width: 18rpx;
+}
+
+.complete-spark-two {
+  background: #F0C45A;
+  bottom: 24rpx;
+  height: 14rpx;
+  left: 16rpx;
+  width: 14rpx;
+}
+
+.complete-eyebrow {
+  color: #B37C57;
+}
+
+.complete-title {
+  color: #18382F;
+  font-size: 50rpx;
+  line-height: 1.4;
+  margin-top: 14rpx;
+}
+
+.complete-copy {
+  color: #6D7B71;
+  font-size: 27rpx;
+  line-height: 1.8;
+  margin: 14rpx auto 0;
+  max-width: 550rpx;
+}
+
+.complete-stats {
+  align-items: center;
+  background: #F6F1E5;
+  border-radius: 28rpx;
+  display: flex;
+  justify-content: space-around;
+  margin: 34rpx 0 12rpx;
+  padding: 24rpx 16rpx;
+}
+
+.complete-stat {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.complete-stat-num {
+  color: #234338;
+  font-size: 53rpx;
+  line-height: 1.2;
+}
+
+.complete-stat-label {
+  color: #899086;
+  font-size: 22rpx;
+  margin-top: 4rpx;
+}
+
+.complete-stat-line {
+  background: #E6DED0;
+  height: 54rpx;
+  width: 1rpx;
+}
+
+.complete-button {
+  margin-top: 24rpx;
+}
+
+.complete-saved {
+  align-items: center;
+  color: #979C90;
+  display: flex;
+  font-size: 22rpx;
+  justify-content: center;
+  line-height: 1.6;
+  margin-top: 26rpx;
+}
+
+.complete-saved-dot {
+  background: #74A38D;
+  border-radius: 50%;
+  flex-shrink: 0;
+  height: 10rpx;
+  margin-right: 10rpx;
+  width: 10rpx;
+}

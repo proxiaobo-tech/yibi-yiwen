@@ -1,0 +1,91 @@
+<view class="page bills">
+  <view class="bills-head">
+    <view>
+      <view class="eyebrow">ALL BILLS</view>
+      <view class="bills-title display">每一天，都有迹可循。</view>
+    </view>
+    <view class="bills-import" bindtap="goImport" hover-class="tap-dim">＋ 导入</view>
+  </view>
+
+  <block wx:if="{{ready && hasData}}">
+    <view class="bills-overview">
+      <view class="overview-orbit"></view>
+      <view class="overview-top">
+        <text class="overview-kicker">已导入 {{totalDays}} 天</text>
+        <view class="overview-pill {{pendingCount > 0 ? 'overview-pill-pending' : ''}}">{{pendingCount > 0 ? '待分 ' + pendingCount + ' 笔' : '全部已理清'}}</view>
+      </view>
+      <view class="overview-stats">
+        <view class="overview-stat overview-stat-first">
+          <text class="overview-label">累计支出</text>
+          <text class="overview-value display num">{{totalExpense}}</text>
+        </view>
+        <view class="overview-stat">
+          <text class="overview-label">累计收入</text>
+          <text class="overview-value overview-value-gold display num">{{totalIncome}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="export-entry" bindtap="goExport" hover-class="row-pressed">
+      <view class="export-entry-badge">XLSX</view>
+      <view class="export-entry-main">
+        <view class="export-entry-title">导出分类账单</view>
+        <view class="export-entry-copy">Excel 工作簿 · 分类明细 + 分类汇总</view>
+      </view>
+      <text class="export-entry-arrow">›</text>
+    </view>
+
+    <view wx:for="{{months}}" wx:key="key" class="month-block">
+      <view class="month-head">
+        <text class="month-label display">{{item.label}}</text>
+        <text class="month-meta">{{item.count}} 天 · {{item.txCount}} 笔</text>
+      </view>
+      <view class="month-list card">
+        <view
+          wx:for="{{item.days}}"
+          wx:for-item="day"
+          wx:key="date"
+          class="bill-day"
+          data-date="{{day.date}}"
+          bindtap="goDay"
+          hover-class="row-pressed"
+        >
+          <view class="bill-date">
+            <text class="bill-daynum display num">{{day._dayNumber}}</text>
+            <text class="bill-week">{{day._weekday}}</text>
+          </view>
+          <view class="bill-main">
+            <view class="bill-title">{{day._dateTitle}}</view>
+            <view class="bill-meta">
+              <text>支出 {{day._expense}}</text>
+              <text class="bill-meta-dot">·</text>
+              <text>{{day._count}} 笔</text>
+            </view>
+          </view>
+          <view class="bill-side">
+            <view class="bill-badge {{day._pendingCount ? 'bill-badge-pending' : 'bill-badge-done'}}">{{day._pendingCount ? '待分 ' + day._pendingCount : '已理清'}}</view>
+            <text class="bill-arrow">›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="bills-note">支出、收入按微信支付账单原有字段统计；不计收支的条目也逐笔保留。</view>
+  </block>
+
+  <block wx:if="{{ready && !hasData}}">
+    <view class="bills-empty card">
+      <view class="bills-empty-art">
+        <view class="empty-sheet empty-sheet-back"></view>
+        <view class="empty-sheet empty-sheet-front">
+          <view class="empty-line empty-line-long"></view>
+          <view class="empty-line"></view>
+          <view class="empty-line empty-line-short"></view>
+        </view>
+      </view>
+      <view class="eyebrow bills-empty-eyebrow">EMPTY LEDGER</view>
+      <view class="bills-empty-title display">还没有账单记录。</view>
+      <view class="bills-empty-copy">导入第一份微信支付个人账单后，这里会按月份和日期列出每一天。点开某一天，就能看明细、逐笔分类或修改分类。</view>
+      <button class="btn btn-primary btn-block" bindtap="goImport" hover-class="btn-primary-hover">去导入账单</button>
+    </view>
+  </block>
+</view>

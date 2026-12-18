@@ -1,0 +1,82 @@
+<view class="page import-page">
+  <view class="import-head">
+    <view class="eyebrow">IMPORT BILL</view>
+    <view class="import-title display">把账单带进来，</view>
+    <view class="import-title display import-title-second">我们一笔一笔说。</view>
+    <view class="import-copy">这是手动导入模式。微信没有开放个人账单读取接口，所以由你在微信里导出官方文件，再从这里选择。整个解析过程只在本机完成。</view>
+  </view>
+
+  <view class="privacy-strip">
+    <view class="privacy-mark">✦</view>
+    <text class="privacy-text">不上传账单 · 不索取支付密码 · 不读取聊天内容</text>
+  </view>
+
+  <button
+    class="btn btn-primary btn-block import-button"
+    bindtap="chooseBill"
+    loading="{{importing}}"
+    disabled="{{importing}}"
+    hover-class="btn-primary-hover"
+  >{{importing ? '正在读账单…' : '选择聊天里的账单文件'}}</button>
+  <view class="import-button-note">支持 .xlsx / .csv（单份不超过 20MB），暂不读取带密码的压缩包。</view>
+
+  <view class="steps card">
+    <view class="step">
+      <view class="step-num display num">01</view>
+      <view class="step-main">
+        <view class="step-title">在微信里申请导出</view>
+        <view class="step-path">我 → 服务 → 钱包 → 账单 → 右上角 … → 下载账单 → 用于个人对账</view>
+        <view class="step-note">接收方式选微信支付或邮箱均可；官方说明文件会在 24 小时内下发。微信支付渠道收到后可直接打开，无需解压码。</view>
+      </view>
+    </view>
+    <view class="step">
+      <view class="step-num display num">02</view>
+      <view class="step-main">
+        <view class="step-title">把账单文件发给自己</view>
+        <view class="step-note">把生成的 <text class="inline-file">.xlsx</text>（或旧版 <text class="inline-file">.csv</text>）发给「文件传输助手」。若从邮箱收到带密码的压缩包，请先在电脑解压，再发送里面的 Excel；不要把支付密码或解压码告诉小程序。</view>
+      </view>
+    </view>
+    <view class="step step-last">
+      <view class="step-num display num">03</view>
+      <view class="step-main">
+        <view class="step-title">选择文件，开始逐笔分类</view>
+        <view class="step-note">同一个文件或时间范围重叠的文件可以重复导入：已经有的记录不会重复，已经分好的类也不会被覆盖。</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="pref card" wx:if="{{ready}}">
+    <view class="pref-main">
+      <view class="pref-title">打开时自动逐笔询问</view>
+      <view class="pref-sub">有待分类账单时，打开小程序就会接着问。每笔只选一次就保存，中途退出也不会丢。</view>
+    </view>
+    <switch checked="{{autoReview}}" color="#1B6B56" bindchange="onAutoChange"></switch>
+  </view>
+
+  <view class="history card" wx:if="{{hasHistory}}">
+    <view class="history-head">
+      <view class="section-title display">导入记录</view>
+      <text class="history-count">最近 {{history.length}} 次</text>
+    </view>
+    <view wx:for="{{history}}" wx:key="id" class="import-record">
+      <view class="record-mark">↧</view>
+      <view class="record-main">
+        <view class="record-name">{{item.fileName}}</view>
+        <view class="record-meta">{{item._time}} 导入 · 新增 {{item.addedCount}} 笔{{item.existingCount > 0 ? ' · 已存在 ' + item.existingCount + ' 笔' : ''}}</view>
+        <view class="record-range" wx:if="{{item._range}}">{{item._range}}{{item.invalidCount > 0 ? ' · 跳过 ' + item.invalidCount + ' 行' : ''}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="data-zone" wx:if="{{ready && storedCount > 0}}">
+    <view class="data-zone-head">
+      <text class="data-zone-title">本机数据</text>
+      <text class="data-zone-meta">{{dayCount}} 天 · {{storedCount}} 笔 · 待分类 {{pendingCount}} 笔</text>
+    </view>
+    <button class="btn btn-soft btn-block export-data-button" bindtap="goExport" hover-class="tap-dim">导出分类账单（.xlsx）</button>
+    <button class="btn btn-ghost btn-block clear-button" bindtap="clearData" hover-class="tap-dim">清空本机账单记录</button>
+    <view class="data-zone-note">清空只删除账单和分类结果，自定义分类目录会保留。账单仅保存在当前设备的微信缓存中；卸载、换设备或清除小程序缓存会丢失，请保留原始导出文件。</view>
+  </view>
+
+  <view class="disclaimer">一笔一问不是微信官方产品。账单文件由你本人从微信导出；本工具只解析你主动选择的文件。</view>
+</view>

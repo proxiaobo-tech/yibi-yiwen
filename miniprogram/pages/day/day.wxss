@@ -1,0 +1,306 @@
+.day-page {
+  padding-top: 22rpx;
+}
+
+.day-head {
+  align-items: flex-end;
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 4rpx 0;
+}
+
+.day-eyebrow {
+  color: #A6795D;
+}
+
+.day-heading {
+  color: #18382F;
+  font-size: 66rpx;
+  letter-spacing: 1rpx;
+  line-height: 1.25;
+  margin-top: 8rpx;
+}
+
+.day-subhead {
+  color: #808A7F;
+  font-size: 25rpx;
+  margin-top: 4rpx;
+}
+
+.day-count-seal {
+  align-items: baseline;
+  background: #1B6B56;
+  border-radius: 28rpx;
+  color: #FFFCF4;
+  display: flex;
+  margin-bottom: 6rpx;
+  padding: 15rpx 22rpx 13rpx;
+  transform: rotate(3deg);
+}
+
+.day-count-num {
+  color: #F5D680;
+  font-size: 42rpx;
+  line-height: 1;
+}
+
+.day-count-label {
+  font-size: 22rpx;
+  margin-left: 5rpx;
+}
+
+.day-summary {
+  margin-top: 32rpx;
+  padding: 32rpx 32rpx 28rpx;
+}
+
+.day-summary-row {
+  display: flex;
+}
+
+.day-stat {
+  border-left: 1rpx solid #EAE3D6;
+  flex: 1;
+  min-width: 0;
+  padding-left: 28rpx;
+}
+
+.day-stat-first {
+  border-left: none;
+  padding-left: 0;
+}
+
+.day-stat-label {
+  color: #8B9186;
+  font-size: 23rpx;
+  letter-spacing: 1rpx;
+}
+
+.day-stat-value {
+  color: #203A30;
+  font-size: 47rpx;
+  line-height: 1.3;
+  margin-top: 6rpx;
+  white-space: nowrap;
+}
+
+.day-stat-income {
+  color: #1B6B56;
+}
+
+.day-summary-bottom {
+  align-items: center;
+  border-top: 1rpx solid #EEE8DC;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26rpx;
+  padding-top: 24rpx;
+}
+
+.day-progress-main {
+  flex: 1;
+  min-width: 0;
+  margin-right: 20rpx;
+}
+
+.day-progress-track {
+  background: #EAE5D8;
+  border-radius: 999rpx;
+  height: 10rpx;
+  overflow: hidden;
+}
+
+.day-progress-fill {
+  background: linear-gradient(90deg, #D07A5B 0%, #DDA253 100%);
+  border-radius: 999rpx;
+  height: 10rpx;
+}
+
+.day-progress-fill-done {
+  background: #1B6B56;
+}
+
+.day-progress-text {
+  color: #838C80;
+  display: block;
+  font-size: 22rpx;
+  margin-top: 10rpx;
+}
+
+button.day-review-btn {
+  flex-shrink: 0;
+  padding: 0 26rpx;
+}
+
+.day-list-head {
+  margin-bottom: 18rpx;
+  margin-top: 42rpx;
+}
+
+.day-list-hint {
+  color: #979C90;
+  font-size: 22rpx;
+}
+
+.tx-list {
+  padding: 6rpx 24rpx;
+}
+
+.tx-row {
+  align-items: flex-start;
+  border-bottom: 1rpx solid #EEE8DB;
+  display: flex;
+  padding: 28rpx 0;
+}
+
+.tx-row:last-child {
+  border-bottom: none;
+}
+
+.row-pressed {
+  opacity: 0.6;
+}
+
+.tx-time {
+  color: #8C9489;
+  flex-shrink: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25rpx;
+  line-height: 1.6;
+  padding-top: 3rpx;
+  width: 82rpx;
+}
+
+.tx-body {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12rpx 0 0;
+}
+
+.tx-title {
+  color: #253D33;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tx-sub {
+  color: #8B9388;
+  font-size: 22rpx;
+  line-height: 1.55;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tx-refund {
+  background: #FBF0D8;
+  border-radius: 8rpx;
+  color: #956A1F;
+  display: inline-block;
+  font-size: 19rpx;
+  line-height: 1.4;
+  margin-top: 6rpx;
+  padding: 2rpx 10rpx;
+}
+
+.tx-right {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  max-width: 220rpx;
+}
+
+.tx-amount {
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.tx-amount-expense {
+  color: #263C32;
+}
+
+.tx-amount-income {
+  color: #1B6B56;
+}
+
+.tx-amount-neutral {
+  color: #858C83;
+}
+
+.tx-cat {
+  align-items: center;
+  border-radius: 999rpx;
+  display: inline-flex;
+  font-size: 21rpx;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 10rpx;
+  max-width: 100%;
+  padding: 6rpx 14rpx;
+  white-space: nowrap;
+}
+
+.tx-cat-pending {
+  background: #FBEBE1;
+  color: #A94C30;
+}
+
+.tx-cat-icon {
+  font-size: 23rpx;
+  margin-right: 5rpx;
+}
+
+.day-note {
+  color: #9A9E92;
+  font-size: 22rpx;
+  line-height: 1.7;
+  margin-top: 30rpx;
+  padding: 0 14rpx;
+  text-align: center;
+}
+
+.day-empty {
+  margin-top: 44rpx;
+  padding: 58rpx 38rpx 42rpx;
+  text-align: center;
+}
+
+.day-empty-art {
+  align-items: center;
+  background: #EBF0E8;
+  border-radius: 50%;
+  color: #6D927F;
+  display: flex;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 84rpx;
+  height: 152rpx;
+  justify-content: center;
+  line-height: 1;
+  margin: 0 auto 28rpx;
+  width: 152rpx;
+}
+
+.day-empty-title {
+  color: #18382F;
+  font-size: 43rpx;
+  line-height: 1.4;
+}
+
+.day-empty-copy {
+  color: #78847A;
+  font-size: 26rpx;
+  line-height: 1.8;
+  margin: 14rpx 0 34rpx;
+}
+
+.day-empty-second {
+  margin-top: 20rpx;
+}

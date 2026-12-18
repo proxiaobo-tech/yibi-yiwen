@@ -1,0 +1,272 @@
+.import-page {
+  padding-top: 22rpx;
+}
+
+.import-head {
+  padding: 6rpx 4rpx 0;
+}
+
+.import-title {
+  color: #18382F;
+  font-size: 51rpx;
+  letter-spacing: 1rpx;
+  line-height: 1.42;
+  margin-top: 10rpx;
+}
+
+.import-title-second {
+  margin-top: 0;
+}
+
+.import-copy {
+  color: #707D72;
+  font-size: 26rpx;
+  line-height: 1.8;
+  margin-top: 18rpx;
+}
+
+.privacy-strip {
+  align-items: center;
+  background: #E5EFE8;
+  border: 1rpx solid rgba(27, 107, 86, 0.08);
+  border-radius: 24rpx;
+  color: #295E4E;
+  display: flex;
+  margin-top: 28rpx;
+  padding: 20rpx 24rpx;
+}
+
+.privacy-mark {
+  color: #C47E4D;
+  font-size: 28rpx;
+  line-height: 1;
+  margin-right: 14rpx;
+}
+
+.privacy-text {
+  font-size: 23rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  line-height: 1.5;
+}
+
+.steps {
+  margin-top: 26rpx;
+  padding: 12rpx 30rpx 8rpx;
+}
+
+.step {
+  border-bottom: 1rpx solid #EEE7DA;
+  display: flex;
+  padding: 28rpx 0;
+}
+
+.step-last {
+  border-bottom: none;
+}
+
+.step-num {
+  color: #C77D59;
+  flex-shrink: 0;
+  font-size: 31rpx;
+  font-style: italic;
+  line-height: 1.55;
+  margin-right: 20rpx;
+  width: 48rpx;
+}
+
+.step-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.step-title {
+  color: #253E34;
+  font-size: 29rpx;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.step-path {
+  background: #F5F1E6;
+  border-radius: 18rpx;
+  color: #4C6256;
+  font-size: 24rpx;
+  line-height: 1.8;
+  margin-top: 12rpx;
+  padding: 16rpx 20rpx;
+}
+
+.step-note {
+  color: #7E897F;
+  font-size: 24rpx;
+  line-height: 1.8;
+  margin-top: 10rpx;
+}
+
+.inline-file {
+  background: #F1ECE0;
+  border-radius: 8rpx;
+  color: #355B4B;
+  font-family: Consolas, Menlo, monospace;
+  font-size: 22rpx;
+  padding: 2rpx 8rpx;
+}
+
+.import-button {
+  margin-top: 30rpx;
+}
+
+.import-button-note {
+  color: #939A8F;
+  font-size: 22rpx;
+  line-height: 1.7;
+  margin-top: 18rpx;
+  padding: 0 12rpx;
+  text-align: center;
+}
+
+.pref {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30rpx;
+  padding: 28rpx 28rpx;
+}
+
+.pref-main {
+  flex: 1;
+  min-width: 0;
+  margin-right: 16rpx;
+}
+
+.pref-title {
+  color: #263F35;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.pref-sub {
+  color: #8A9388;
+  font-size: 23rpx;
+  line-height: 1.7;
+  margin-top: 6rpx;
+}
+
+.history {
+  margin-top: 26rpx;
+  padding: 30rpx 26rpx 10rpx;
+}
+
+.history-head {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4rpx 12rpx;
+}
+
+.history-count {
+  color: #939B90;
+  font-size: 22rpx;
+}
+
+.import-record {
+  align-items: flex-start;
+  border-top: 1rpx solid #EEE8DB;
+  display: flex;
+  padding: 24rpx 4rpx;
+}
+
+.record-mark {
+  align-items: center;
+  background: #E6F0E9;
+  border-radius: 20rpx;
+  color: #276953;
+  display: flex;
+  flex-shrink: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36rpx;
+  height: 70rpx;
+  justify-content: center;
+  line-height: 1;
+  margin-right: 18rpx;
+  width: 70rpx;
+}
+
+.record-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-name {
+  color: #31483D;
+  font-size: 27rpx;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-meta {
+  color: #838D82;
+  font-size: 22rpx;
+  line-height: 1.7;
+  margin-top: 3rpx;
+}
+
+.record-range {
+  color: #9B9F94;
+  font-size: 21rpx;
+  line-height: 1.6;
+}
+
+.data-zone {
+  margin-top: 40rpx;
+  padding: 0 6rpx;
+}
+
+.data-zone-head {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+  padding: 0 2rpx;
+}
+
+.data-zone-title {
+  color: #354E42;
+  font-size: 29rpx;
+  font-weight: 600;
+}
+
+.data-zone-meta {
+  color: #8F978C;
+  font-size: 22rpx;
+}
+
+button.clear-button {
+  border-color: #DED5C6;
+  color: #6C7167;
+  font-weight: 500;
+}
+
+.export-data-button {
+  margin-bottom: 18rpx;
+}
+
+.data-zone-note {
+  color: #9B9F94;
+  font-size: 22rpx;
+  line-height: 1.75;
+  margin-top: 16rpx;
+  padding: 0 10rpx;
+}
+
+.disclaimer {
+  color: #A4A69A;
+  font-size: 21rpx;
+  line-height: 1.75;
+  margin-top: 42rpx;
+  padding: 0 16rpx;
+  text-align: center;
+}

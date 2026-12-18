@@ -1,0 +1,123 @@
+<view class="page review">
+  <block wx:if="{{ready && !completed && current}}">
+    <view class="review-top">
+      <view class="progress-row">
+        <text class="review-step">第 <text class="review-step-num num">{{index}}</text> / {{total}} 笔</text>
+        <view class="review-later" bindtap="onLater" hover-class="tap-dim">稍后处理</view>
+      </view>
+      <view class="progress-track">
+        <view class="progress-fill" style="width: {{progressPercent}}%;"></view>
+      </view>
+      <view class="scope-row">
+        <text class="scope-label">{{scopeLabel}}</text>
+        <text class="scope-dot">·</text>
+        <text class="scope-hint">{{isEdit ? '重新选择后会保存' : '选完自动到下一笔'}}</text>
+      </view>
+    </view>
+
+    <view class="receipt card receipt-{{current.direction}}">
+      <view class="receipt-top">
+        <view class="type-chip">{{current._typeLabel}}</view>
+        <text class="receipt-time">{{current._dateWithWeekday}} · {{current._time}}</text>
+      </view>
+
+      <view class="receipt-merchant display">{{current._title}}</view>
+      <view class="receipt-goods">{{current._subtitle}}</view>
+
+      <view class="receipt-amount amount-{{current.direction}}">
+        <text class="amount-sign" wx:if="{{current._sign}}">{{current._sign}}</text>
+        <text class="amount-currency">¥</text>
+        <text class="amount-number display num">{{current._amountNumber}}</text>
+      </view>
+      <view class="direction-wrap">
+        <view class="direction-pill direction-{{current.direction}}">{{current._directionLabel}}</view>
+      </view>
+
+      <view class="receipt-divider">
+        <view class="notch notch-left"></view>
+        <view class="notch notch-right"></view>
+      </view>
+
+      <view class="receipt-fields">
+        <view class="receipt-field">
+          <text class="field-label">支付方式</text>
+          <text class="field-value">{{current._payMethod}}</text>
+        </view>
+        <view class="receipt-field">
+          <text class="field-label">当前状态</text>
+          <text class="field-value">{{current._status}}</text>
+        </view>
+        <view class="receipt-field receipt-field-wide">
+          <text class="field-label">交易单号</text>
+          <text class="field-value field-value-num num">{{current._maskedNo}}</text>
+        </view>
+        <view class="receipt-field receipt-field-wide" wx:if="{{current._note}}">
+          <text class="field-label">备注</text>
+          <text class="field-value">{{current._note}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="ask-block">
+      <view class="ask-title display">这笔账，归到哪一类？</view>
+      <view class="ask-hint">选一个最接近的。分类不合适，随时去「分类」里自己改。</view>
+    </view>
+
+    <view class="category-grid">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="category-option tone-{{item.color}} {{pickedId === item.id ? 'is-picked' : ''}} {{current.categoryId === item.id ? 'is-current' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onChooseCategory"
+      >
+        <view class="category-emoji">{{item.icon}}</view>
+        <text class="category-name">{{item.name}}</text>
+        <view class="category-check" wx:if="{{current.categoryId === item.id}}">✓</view>
+      </view>
+    </view>
+
+    <view class="review-actions">
+      <view class="action-prev {{index === 1 ? 'is-disabled' : ''}}" bindtap="onPrev" hover-class="{{index === 1 ? 'none' : 'tap-dim'}}">
+        <text class="action-arrow">←</text>
+        <text>上一笔</text>
+      </view>
+      <view class="action-skip" bindtap="onSkip" hover-class="tap-dim">先跳过这一笔</view>
+    </view>
+    <view class="review-footnote">只选一次就会保存，不需要再点确认。</view>
+  </block>
+
+  <block wx:if="{{ready && completed}}">
+    <view class="complete-card card">
+      <view class="complete-art">
+        <view class="complete-orbit complete-orbit-one"></view>
+        <view class="complete-orbit complete-orbit-two"></view>
+        <view class="complete-check">✓</view>
+        <view class="complete-spark complete-spark-one"></view>
+        <view class="complete-spark complete-spark-two"></view>
+      </view>
+      <view class="eyebrow complete-eyebrow">{{completionEyebrow}}</view>
+      <view class="complete-title display">{{completionTitle}}</view>
+      <view class="complete-copy">{{completionCopy}}</view>
+
+      <view class="complete-stats" wx:if="{{!isEdit && total > 0}}">
+        <view class="complete-stat">
+          <text class="complete-stat-num display num">{{changedCount}}</text>
+          <text class="complete-stat-label">本次已确认</text>
+        </view>
+        <view class="complete-stat-line"></view>
+        <view class="complete-stat">
+          <text class="complete-stat-num display num">{{remaining}}</text>
+          <text class="complete-stat-label">仍需处理</text>
+        </view>
+      </view>
+
+      <button wx:if="{{!isEdit && remaining > 0}}" class="btn btn-primary btn-block complete-button" bindtap="continueRemaining" hover-class="btn-primary-hover">继续分类</button>
+      <button class="btn {{!isEdit && remaining > 0 ? 'btn-ghost' : 'btn-primary'}} btn-block complete-button" bindtap="goBack" hover-class="{{!isEdit && remaining > 0 ? 'tap-dim' : 'btn-primary-hover'}}">{{primaryLabel}}</button>
+      <view class="complete-saved">
+        <view class="complete-saved-dot"></view>
+        <text>{{isEdit ? '修改已写入本机' : '分类已写入本机，重新导入也不会覆盖'}}</text>
+      </view>
+    </view>
+  </block>
+</view>

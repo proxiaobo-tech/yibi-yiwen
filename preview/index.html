@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390, initial-scale=1, viewport-fit=cover">
+  <title>一笔一问 · 浏览器预览</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <div id="preview-app">
+    <div id="preview-nav">
+      <div class="preview-status">
+        <span class="preview-clock">9:41</span>
+        <span class="preview-signal">▂▄▆█</span>
+        <span class="preview-battery"><i></i></span>
+      </div>
+      <div class="preview-navbar">
+        <div id="preview-back" class="preview-back" hidden>‹</div>
+        <div id="preview-title" class="preview-title">一笔一问</div>
+        <div class="preview-capsule"><span>•••</span><i></i><span>◎</span></div>
+      </div>
+    </div>
+    <main id="preview-screen" class="wx-page"></main>
+    <div id="preview-tabbar" hidden></div>
+  </div>
+  <div id="preview-badge">浏览器预览 · 非微信运行时</div>
+  <div id="preview-overlays"></div>
+  <style id="preview-page-style"></style>
+  <script src="bundle.js"></script>
+  <script src="runtime.js"></script>
+</body>
+</html>

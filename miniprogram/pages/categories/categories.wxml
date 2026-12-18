@@ -1,0 +1,112 @@
+<view class="page categories">
+  <view class="cat-head">
+    <view class="cat-head-copy">
+      <view class="eyebrow">MY CATEGORIES</view>
+      <view class="cat-title display">按你的生活来分。</view>
+      <view class="cat-intro">新增、改名、换图标和颜色，或者调整顺序。选择题里会立刻用上新的目录。</view>
+    </view>
+    <view class="cat-add" bindtap="openNew" hover-class="tap-dim">＋ 新建</view>
+  </view>
+
+  <view class="cat-summary">
+    <text class="cat-summary-strong">{{categories.length}}</text>
+    <text> 个分类</text>
+    <text class="cat-summary-dot">·</text>
+    <text>已归类 {{usedCount}} 笔</text>
+  </view>
+
+  <view class="cat-list card" wx:if="{{ready}}">
+    <view
+      wx:for="{{categories}}"
+      wx:key="id"
+      class="cat-row"
+      data-id="{{item.id}}"
+      bindtap="openEdit"
+      hover-class="row-pressed"
+    >
+      <view class="cat-icon tone-{{item.color}}">{{item.icon}}</view>
+      <view class="cat-main">
+        <view class="cat-name">{{item.name}}</view>
+        <view class="cat-usage">{{item._usage ? '已用于 ' + item._usage + ' 笔账单' : '还没有用过'}}</view>
+      </view>
+      <view class="cat-order">
+        <view class="order-btn {{item._canUp ? '' : 'is-disabled'}}" data-id="{{item.id}}" data-dir="-1" catchtap="move">↑</view>
+        <view class="order-btn {{item._canDown ? '' : 'is-disabled'}}" data-id="{{item.id}}" data-dir="1" catchtap="move">↓</view>
+      </view>
+      <text class="cat-chevron">›</text>
+    </view>
+  </view>
+
+  <view class="cat-tip">
+    <view class="cat-tip-mark">i</view>
+    <text>重命名、换颜色不会影响已经分好的账单；删除用过的分类时，里面的账单会回到待分类，不会消失。</text>
+  </view>
+</view>
+
+<view class="sheet-mask" wx:if="{{sheetOpen}}" bindtap="closeSheet">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-handle"></view>
+    <view class="sheet-head">
+      <view class="sheet-title display">{{sheetTitle}}</view>
+      <view class="sheet-close" bindtap="closeSheet" hover-class="tap-dim">×</view>
+    </view>
+
+    <scroll-view scroll-y class="sheet-body" enhanced show-scrollbar="{{false}}">
+      <view class="sheet-label">分类名称</view>
+      <input
+        class="name-input"
+        value="{{form.name}}"
+        maxlength="12"
+        placeholder="例如：咖啡、通勤、养猫"
+        placeholder-class="input-placeholder"
+        cursor-spacing="24"
+        confirm-type="done"
+        bindinput="onNameInput"
+        bindconfirm="onSave"
+      />
+
+      <view class="sheet-label">选个图标</view>
+      <view class="icon-grid">
+        <view
+          wx:for="{{icons}}"
+          wx:key="*this"
+          class="icon-option {{form.icon === item ? 'is-active' : ''}}"
+          data-icon="{{item}}"
+          bindtap="onPickIcon"
+          hover-class="tap-dim"
+        >{{item}}</view>
+      </view>
+
+      <view class="sheet-label">选个颜色</view>
+      <view class="color-grid">
+        <view
+          wx:for="{{palette}}"
+          wx:key="id"
+          class="color-option {{form.color === item.id ? 'is-active' : ''}}"
+          data-color="{{item.id}}"
+          bindtap="onPickColor"
+        >
+          <view class="color-dot swatch-{{item.id}}"></view>
+          <text class="color-name">{{item.name}}</text>
+        </view>
+      </view>
+
+      <view class="sheet-preview">
+        <text class="sheet-preview-label">预览</text>
+        <view class="preview-chip tone-{{form.color}}">
+          <text class="preview-icon">{{form.icon}}</text>
+          <text class="preview-name">{{form.name || '分类名称'}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="sheet-footer">
+      <view class="sheet-error" wx:if="{{error}}">{{error}}</view>
+      <view class="sheet-actions">
+        <button wx:if="{{editing}}" class="btn btn-ghost sheet-delete" bindtap="onDelete">删除</button>
+        <button class="btn btn-primary sheet-save" bindtap="onSave" loading="{{saving}}" disabled="{{saving}}" hover-class="btn-primary-hover">{{editing ? '保存修改' : '创建分类'}}</button>
+      </view>
+      <view class="sheet-safe"></view>
+    </view>
+  </view>
+</view>
