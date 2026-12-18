@@ -120,63 +120,6 @@
   color: #F5D680;
 }
 
-.export-entry {
-  align-items: center;
-  background: #FFFCF5;
-  border: 1rpx solid rgba(27, 45, 38, 0.07);
-  border-radius: 30rpx;
-  box-shadow: 0 14rpx 32rpx rgba(52, 43, 22, 0.06);
-  display: flex;
-  margin-top: 24rpx;
-  padding: 22rpx 24rpx;
-}
-
-.export-entry-badge {
-  align-items: center;
-  background: #1B6B56;
-  border-radius: 19rpx;
-  color: #F5D680;
-  display: flex;
-  flex-shrink: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 21rpx;
-  font-weight: 700;
-  height: 72rpx;
-  justify-content: center;
-  letter-spacing: 1rpx;
-  margin-right: 18rpx;
-  transform: rotate(-3deg);
-  width: 82rpx;
-}
-
-.export-entry-main {
-  flex: 1;
-  min-width: 0;
-}
-
-.export-entry-title {
-  color: #2A4237;
-  font-size: 29rpx;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.export-entry-copy {
-  color: #8B9388;
-  font-size: 22rpx;
-  line-height: 1.6;
-  margin-top: 4rpx;
-}
-
-.export-entry-arrow {
-  color: #B0B2A5;
-  flex-shrink: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 38rpx;
-  line-height: 1;
-  margin-left: 12rpx;
-}
-
 .month-block {
   margin-top: 44rpx;
 }

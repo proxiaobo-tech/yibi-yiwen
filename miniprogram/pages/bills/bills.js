@@ -58,9 +58,5 @@ Page({
 
   goImport() {
     wx.switchTab({ url: '/pages/import/import' });
-  },
-
-  goExport() {
-    wx.navigateTo({ url: '/pages/export/export' });
   }
 });

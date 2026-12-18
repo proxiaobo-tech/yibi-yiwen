@@ -1,35 +1,33 @@
 const store = require('../../utils/store.js');
+const fmt = require('../../utils/format.js');
 const xlsx = require('../../utils/xlsx.js');
-
-const SCOPE_TITLES = {
-  all: '全部账单',
-  classified: '仅已分类',
-  pending: '仅待分类'
-};
 
 Page({
   data: {
     ready: false,
+    hasCategory: false,
     hasData: false,
-    totalCount: 0,
-    classifiedCount: 0,
-    pendingCount: 0,
-    dayCount: 0,
-    scopes: [],
-    selectedScope: 'all',
-    selectedCount: 0,
+    missing: false,
+    category: null,
+    categoryId: '',
+    count: 0,
+    expenseText: '¥0.00',
+    incomeText: '¥0.00',
+    fileName: '',
     canExport: false,
     exporting: false,
-    canShare: false,
-    fileName: xlsx.FILE_NAME
+    canShare: false
   },
 
-  onLoad() {
+  onLoad(options) {
     this._exporting = false;
-    this.setData({
-      canShare: typeof wx.shareFileMessage === 'function',
-      fileName: xlsx.FILE_NAME
-    });
+    const raw = (options && options.categoryId) || '';
+    try {
+      this._categoryId = decodeURIComponent(raw);
+    } catch (err) {
+      this._categoryId = raw;
+    }
+    this.setData({ canShare: typeof wx.shareFileMessage === 'function' });
   },
 
   onShow() {
@@ -37,85 +35,60 @@ Page({
   },
 
   load() {
+    this.setData({ canShare: typeof wx.shareFileMessage === 'function' });
     try {
+      const category = store.categoryById(this._categoryId);
+      if (!category) {
+        this._list = [];
+        this._category = null;
+        this.setData({
+          ready: true,
+          hasCategory: false,
+          hasData: false,
+          missing: true,
+          category: null,
+          categoryId: '',
+          count: 0,
+          fileName: '',
+          canExport: false
+        });
+        return;
+      }
       const days = store.getDays();
-      let all = [];
-      days.forEach((day) => { all = all.concat(store.getDay(day.date)); });
-      this._all = all;
-      this._categories = store.getCategories();
-      const classified = all.filter((tx) => tx.categoryId);
-      const pending = all.filter((tx) => !tx.categoryId);
-      const scopes = [
-        {
-          id: 'all',
-          title: '全部账单',
-          desc: '含待分类，一笔都不落',
-          count: all.length,
-          enabled: all.length > 0
-        },
-        {
-          id: 'classified',
-          title: '仅已分类',
-          desc: '只要已经选好分类的',
-          count: classified.length,
-          enabled: classified.length > 0
-        },
-        {
-          id: 'pending',
-          title: '仅待分类',
-          desc: '把还没分好的单独带走',
-          count: pending.length,
-          enabled: pending.length > 0
-        }
-      ];
-      let selected = this.data.selectedScope || 'all';
-      const chosen = scopes.filter((item) => item.id === selected)[0];
-      if (!chosen || !chosen.enabled) selected = 'all';
-      const chosenNow = scopes.filter((item) => item.id === selected)[0];
+      const list = [];
+      let expenseCents = 0;
+      let incomeCents = 0;
+      days.forEach((day) => {
+        store.getDay(day.date).forEach((tx) => {
+          if (tx.categoryId !== category.id) return;
+          list.push(tx);
+          if (tx.direction === 'expense') expenseCents += tx.amountCents;
+          else if (tx.direction === 'income') incomeCents += tx.amountCents;
+        });
+      });
+      this._list = list;
+      this._category = category;
+      const fileName = xlsx.buildCategoryFileName(category.name);
       this.setData({
         ready: true,
-        hasData: all.length > 0,
-        totalCount: all.length,
-        classifiedCount: classified.length,
-        pendingCount: pending.length,
-        dayCount: days.length,
-        scopes,
-        selectedScope: selected,
-        selectedCount: chosenNow ? chosenNow.count : 0,
-        canExport: !!chosenNow && chosenNow.count > 0 && !this._exporting
+        hasCategory: true,
+        hasData: list.length > 0,
+        missing: false,
+        category,
+        categoryId: category.id,
+        count: list.length,
+        expenseText: fmt.formatCurrency(expenseCents),
+        incomeText: fmt.formatCurrency(incomeCents),
+        fileName,
+        canExport: list.length > 0 && !this._exporting
       });
     } catch (err) {
-      console.error('导出页读取本地数据失败', err);
-      this.setData({ ready: true, hasData: false });
+      console.error('导出页读取分类账单失败', err);
+      this._list = [];
+      this._category = null;
+      this.setData({ ready: true, hasCategory: false, hasData: false, missing: true, canExport: false });
       wx.showToast({ title: '本地数据读取失败', icon: 'none' });
     }
-  },
-
-  onSelectScope(e) {
-    if (this._exporting) return;
-    const id = e.currentTarget.dataset.id;
-    const scope = this.data.scopes.filter((item) => item.id === id)[0];
-    if (!scope) return;
-    if (!scope.enabled) {
-      wx.showToast({ title: '这个范围里还没有账单', icon: 'none' });
-      return;
-    }
-    this.setData({
-      selectedScope: id,
-      selectedCount: scope.count,
-      canExport: scope.count > 0
-    });
-  },
-
-  _listForScope(scope) {
-    const all = this._all || [];
-    if (scope === 'classified') return all.filter((tx) => tx.categoryId);
-    if (scope === 'pending') return all.filter((tx) => !tx.categoryId);
-    return all.slice();
-  },
-
-  _scopeLabel(scope) {
-    return SCOPE_TITLES[scope] || '全部账单';
   },
 
   _finishRun() {
@@ -123,15 +96,15 @@ Page({
     wx.hideLoading();
     this.setData({
       exporting: false,
-      canExport: this.data.selectedCount > 0
+      canExport: !!(this._list && this._list.length)
     });
   },
 
   _runExport() {
-    const scope = this.data.selectedScope;
-    const list = this._listForScope(scope);
-    if (!list.length) {
-      return Promise.reject({ userMessage: '请选择一个有账单的导出范围。' });
+    const category = this._category;
+    const list = this._list || [];
+    if (!category || !list.length) {
+      return Promise.reject({ userMessage: '这个分类里还没有账单，先去分好类再导出。' });
     }
     this._exporting = true;
     this.setData({ exporting: true, canExport: false });
@@ -139,9 +112,10 @@ Page({
     return new Promise((resolve, reject) => {
       let built;
       try {
-        built = xlsx.buildClassifiedWorkbook(list, this._categories || [], {
+        built = xlsx.buildClassifiedWorkbook(list, this._categories || store.getCategories(), {
           generatedAt: Date.now(),
-          scopeLabel: this._scopeLabel(scope)
+          scopeLabel: '「' + category.name + '」分类',
+          fileName: this.data.fileName
         });
       } catch (err) {
         reject(err);
@@ -247,7 +221,7 @@ Page({
     }).catch((err) => this._showExportError(err));
   },
 
-  goImport() {
-    wx.switchTab({ url: '/pages/import/import' });
+  goCategories() {
+    wx.switchTab({ url: '/pages/categories/categories' });
   }
 });

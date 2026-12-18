@@ -116,16 +116,18 @@
   color: #F5D680;
   font-size: 22rpx;
   font-weight: 600;
-  letter-spacing: 3rpx;
+  letter-spacing: 1rpx;
+  line-height: 1.6;
 }
 
 .file-name {
   color: #FFFCF4;
-  font-size: 31rpx;
+  font-size: 30rpx;
   font-weight: 600;
   line-height: 1.5;
-  margin-top: 8rpx;
+  margin-top: 6rpx;
   overflow-wrap: break-word;
+  word-break: break-all;
 }
 
 .file-meta {
@@ -135,130 +137,50 @@
   margin-top: 6rpx;
 }
 
-.scope-card {
-  margin-top: 26rpx;
-  padding: 30rpx 28rpx 28rpx;
-}
-
-.scope-head {
-  align-items: flex-start;
+.totals {
   display: flex;
-  justify-content: space-between;
+  margin-top: 24rpx;
+  padding: 26rpx 10rpx 24rpx;
 }
 
-.scope-title {
-  color: #203E33;
-  font-size: 38rpx;
-  line-height: 1.4;
-  margin-top: 6rpx;
-}
-
-.scope-instock {
-  color: #90988D;
-  flex-shrink: 0;
-  font-size: 22rpx;
-  margin-left: 12rpx;
-  margin-top: 10rpx;
-  white-space: nowrap;
-}
-
-.scope-instock-num {
-  color: #C26749;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 32rpx;
-  font-weight: 700;
-}
-
-.scope-list {
-  margin-top: 22rpx;
-}
-
-.scope-option {
-  align-items: center;
-  background: #FFFDF8;
-  border: 2rpx solid #EBE4D7;
-  border-radius: 28rpx;
-  display: flex;
-  margin-top: 16rpx;
-  padding: 22rpx 20rpx;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.scope-option.is-selected {
-  background: #EFF6F1;
-  border-color: #1B6B56;
-  box-shadow: inset 0 0 0 2rpx rgba(27, 107, 86, 0.06);
-}
-
-.scope-option.is-disabled {
-  opacity: 0.4;
-}
-
-.scope-radio {
-  align-items: center;
-  border: 3rpx solid #C8CEC3;
-  border-radius: 50%;
-  display: flex;
-  flex-shrink: 0;
-  height: 38rpx;
-  justify-content: center;
-  margin-right: 18rpx;
-  width: 38rpx;
-}
-
-.is-selected .scope-radio {
-  border-color: #1B6B56;
-}
-
-.scope-radio-dot {
-  background: #1B6B56;
-  border-radius: 50%;
-  height: 20rpx;
-  opacity: 0;
-  transform: scale(0.4);
-  transition: opacity 0.12s ease, transform 0.12s ease;
-  width: 20rpx;
-}
-
-.is-selected .scope-radio-dot {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.scope-main {
+.total-cell {
+  border-left: 1rpx solid #EAE3D6;
   flex: 1;
   min-width: 0;
+  padding: 0 14rpx;
+  text-align: center;
 }
 
-.scope-name {
-  color: #263F35;
-  font-size: 29rpx;
-  font-weight: 600;
-  line-height: 1.4;
+.total-cell:first-child {
+  border-left: none;
 }
 
-.scope-desc {
-  color: #8A9388;
+.total-label {
+  color: #8B9186;
   font-size: 22rpx;
-  line-height: 1.5;
-  margin-top: 5rpx;
+  letter-spacing: 1rpx;
 }
 
-.scope-count {
-  color: #7A877C;
-  flex-shrink: 0;
-  font-size: 24rpx;
-  font-weight: 600;
-  margin-left: 12rpx;
+.total-value {
+  color: #203A30;
+  font-size: 34rpx;
+  line-height: 1.35;
+  margin-top: 6rpx;
   white-space: nowrap;
 }
 
-.is-selected .scope-count {
-  color: #1B6B56;
+.total-value-income {
+  color: #1B7A61;
+}
+
+.total-unit {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 21rpx;
+  font-weight: 500;
 }
 
 .contents-card {
-  margin-top: 26rpx;
+  margin-top: 24rpx;
   padding: 30rpx 30rpx 26rpx;
 }
 
@@ -480,7 +402,7 @@ button.export-share {
 
 .export-empty-title {
   color: #18382F;
-  font-size: 43rpx;
+  font-size: 42rpx;
   line-height: 1.45;
   margin-top: 12rpx;
 }

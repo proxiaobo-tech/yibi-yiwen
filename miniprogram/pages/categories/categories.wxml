@@ -3,7 +3,7 @@
     <view class="cat-head-copy">
       <view class="eyebrow">MY CATEGORIES</view>
       <view class="cat-title display">按你的生活来分。</view>
-      <view class="cat-intro">新增、改名、换图标和颜色，或者调整顺序。选择题里会立刻用上新的目录。</view>
+      <view class="cat-intro">新增、改名、换图标配色，或调整顺序。点开任意分类，还能把这一类账单导出成 Excel。</view>
     </view>
     <view class="cat-add" bindtap="openNew" hover-class="tap-dim">＋ 新建</view>
   </view>
@@ -39,7 +39,7 @@
 
   <view class="cat-tip">
     <view class="cat-tip-mark">i</view>
-    <text>重命名、换颜色不会影响已经分好的账单；删除用过的分类时，里面的账单会回到待分类，不会消失。</text>
+    <text>点开分类可编辑或导出这一类账单。重命名、换颜色不会影响已经分好的账单；删除用过的分类时，里面的账单会回到待分类，不会消失。</text>
   </view>
 </view>
 
@@ -52,6 +52,15 @@
     </view>
 
     <scroll-view scroll-y class="sheet-body" enhanced show-scrollbar="{{false}}">
+      <view class="sheet-export {{exportUsage ? '' : 'is-empty'}}" wx:if="{{editing}}" bindtap="exportCategory" hover-class="tap-dim">
+        <view class="sheet-export-badge">XLSX</view>
+        <view class="sheet-export-main">
+          <view class="sheet-export-title">导出这个分类的账单</view>
+          <view class="sheet-export-copy">{{exportUsage ? '已归类 ' + exportUsage + ' 笔 · 生成 Excel 明细与汇总' : '还没有账单用这个分类'}}</view>
+        </view>
+        <text class="sheet-export-arrow">›</text>
+      </view>
+
       <view class="sheet-label">分类名称</view>
       <input
         class="name-input"

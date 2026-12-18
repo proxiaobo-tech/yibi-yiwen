@@ -316,6 +316,7 @@ try {
   state = await pageState();
   check(state.data.storedCount === 20 && state.data.pendingCount === 16, '导入页显示本机数据 20 笔 / 待分类 16 笔');
   check(state.data.history.length === 1, '导入记录显示一次');
+  check((await evaluate("document.querySelectorAll('.export-data-button').length")) === 0, '导入页已移除独立的导出按钮');
 
   console.log('8. 用自定义分类回答一题，并复查修改一笔旧分类');
   await evaluate("wx.switchTab({url:'/pages/home/home'})");
@@ -441,24 +442,47 @@ try {
   check(state.data.hasData === true && state.data.hasPending === false, '全部完成后首页进入“已理清”状态');
   await screenshot('14-home-all-clear.png');
 
-  console.log('13. 导出分类账单为 .xlsx');
+  console.log('13. 导出入口已移到分类目录：点开某一分类再导出');
   await evaluate("wx.switchTab({url:'/pages/bills/bills'})");
   await waitFor("window.__preview.state().route === 'pages/bills/bills'", '账单页');
   await delay(180);
-  check((await evaluate("document.querySelectorAll('.export-entry').length")) === 1, '账单总览页有“导出分类账单”入口');
-  await click('.export-entry');
+  check((await evaluate("document.querySelectorAll('.export-entry').length")) === 0, '账单页不再有独立的导出入口');
+  await evaluate("wx.switchTab({url:'/pages/categories/categories'})");
+  await waitFor("window.__preview.state().route === 'pages/categories/categories'", '进入分类目录');
+  await delay(200);
+  check((await evaluate("document.querySelectorAll('.sheet-export').length")) === 0, '未点开分类时，目录列表不显示导出面板');
+
+  async function openCategoryByName(name) {
+    const clicked = await evaluate(`(function(){var rows=[].slice.call(document.querySelectorAll('.cat-row'));var row=rows.filter(function(r){return r.querySelector('.cat-name').textContent===${JSON.stringify(name)};})[0];if(!row)return false;row.click();return true;})()`);
+    if (!clicked) throw new Error('找不到分类：' + name);
+    await waitFor('window.__preview.state().data.sheetOpen === true && window.__preview.state().data.form.name === ' + JSON.stringify(name), '点开分类「' + name + '」');
+    await delay(240);
+  }
+
+  await openCategoryByName('居家账单');
+  check((await evaluate("document.querySelector('.sheet-export').classList.contains('is-empty')")) === true, '点开没有账单的分类，导出选项存在但置灰');
+  check((await evaluate("document.querySelector('.sheet-export').textContent")).includes('还没有账单用这个分类'), '空分类提示“还没有账单用这个分类”');
+  await click('.sheet-export');
+  await waitFor("document.querySelector('#preview-toast') && document.querySelector('#preview-toast').textContent.indexOf('这个分类里还没有账单') !== -1", '空分类导出提示');
+  check((await pageState()).route === 'pages/categories/categories', '空分类不会打开空的导出文件');
+  await click('.sheet-close');
+  await waitFor('window.__preview.state().data.sheetOpen === false', '关闭空分类编辑面板');
+  await waitFor("!document.querySelector('#preview-toast') || !document.querySelector('#preview-toast').classList.contains('is-visible')", '等待空分类轻提示消失');
+  await delay(120);
+
+  await openCategoryByName('其他');
+  check((await evaluate("document.querySelector('.sheet-export').classList.contains('is-empty')")) === false, '点开用过的分类，导出选项可用');
+  check((await evaluate("document.querySelector('.sheet-export').textContent")).includes('已归类 16 笔'), '“其他”分类导出选项显示已归类 16 笔');
+  await screenshot('17-category-export-option.png');
+  await click('.sheet-export');
   await waitFor("window.__preview.state().route === 'pages/export/export'", '进入导出页');
   await delay(200);
   state = await pageState();
-  check(state.data.ready === true && state.data.totalCount === 20, '导出页读到 20 笔账单');
-  check(state.data.selectedScope === 'all' && state.data.selectedCount === 20, '默认导出范围是全部账单（20 笔）');
+  check(state.data.ready === true && state.data.category.name === '其他' && state.data.count === 16, '导出页只读取“其他”分类的 16 笔账单');
+  check(state.data.fileName === '一笔一问_其他_分类账单.xlsx', '导出文件名包含分类名：一笔一问_其他_分类账单.xlsx');
   check(state.data.canShare === true, '支持直接发送到聊天的入口已出现');
+  check((await evaluate("document.querySelectorAll('.scope-option').length")) === 0, '旧的“全部账单/仅已分类/仅待分类”范围选择已移除');
   await screenshot('15-export-page.png');
-  await evaluate("document.querySelector('.scope-option[data-id=\"classified\"]').click()");
-  await delay(100);
-  state = await pageState();
-  check(state.data.selectedScope === 'classified' && state.data.selectedCount === 20, '切换到“仅已分类”后范围数量正确');
-  check((await evaluate("document.querySelector('.scope-option[data-id=\"pending\"]').classList.contains('is-disabled')")) === true, '没有待分类时“仅待分类”置灰');
   await evaluate("window.scrollTo(0, document.documentElement.scrollHeight); true");
   await delay(120);
   await screenshot('16-export-actions.png');
@@ -468,7 +492,7 @@ try {
   await waitFor("window.__preview.state().data.exporting === false && !!window.__preview.exportedFile()", '导出并打开完成');
   await delay(120);
   const exported = JSON.parse(await evaluate("JSON.stringify(window.__preview.exportedFile())"));
-  check(exported.fileName === '一笔一问_分类账单.xlsx' && exported.size > 3000, '生成 .xlsx 文件，大小超过 3KB');
+  check(exported.fileName === '一笔一问_其他_分类账单.xlsx' && exported.size > 3000, '生成分类专属 .xlsx 文件，大小超过 3KB');
   const exportedBuffer = Buffer.from(exported.base64, 'base64');
   check(exportedBuffer[0] === 0x50 && exportedBuffer[1] === 0x4b, '导出文件是合法 ZIP 容器（PK 开头）');
   const exportedFiles = fflate.unzipSync(exportedBuffer);
@@ -476,8 +500,10 @@ try {
   const exportedDetail = fflate.strFromU8(exportedFiles['xl/worksheets/sheet1.xml']);
   const exportedSummary = fflate.strFromU8(exportedFiles['xl/worksheets/sheet2.xml']);
   check(exportedWorkbook.includes('分类明细') && exportedWorkbook.includes('分类汇总'), '浏览器导出的工作簿含“分类明细”和“分类汇总”两个表');
-  check(exportedDetail.includes('<c r="G2" s="3"><v>120.00</v></c>') && exportedDetail.includes('>待分类<') === false, '明细金额为数值单元格，且“仅已分类”不出现待分类');
-  check(exportedSummary.includes('导出范围：仅已分类') && exportedSummary.includes('已分类 20 笔') && exportedSummary.includes('待分类 0 笔'), '汇总页写明范围、已分类和待分类数量');
+  check((exportedDetail.match(/<row /g) || []).length === 17 && exportedDetail.includes('示例小馆') && !exportedDetail.includes('示例地铁'), '明细只有表头 + “其他”分类的 16 行，没有其他分类交易');
+  check(exportedDetail.includes('<c r="G2" s="3"><v>120.00</v></c>') && exportedDetail.includes('>其他</t>'), '明细金额为数值单元格，分类列写“其他”');
+  check(exportedSummary.includes('导出范围：「其他」分类') && exportedSummary.includes('共 16 笔（已分类 16 笔，待分类 0 笔）'), '汇总页写明“其他”分类及 16 笔');
+  check(!exportedSummary.includes('餐饮') && !exportedSummary.includes('交通出行'), '“其他”分类的汇总只含本分类，不含其他分类');
   await click('.export-share');
   await waitFor("document.querySelector('#preview-toast') && document.querySelector('#preview-toast').textContent.indexOf('已打开发送面板') !== -1", '直接发送入口完成一次导出');
   await delay(80);

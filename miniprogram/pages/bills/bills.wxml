@@ -26,15 +26,6 @@
       </view>
     </view>
 
-    <view class="export-entry" bindtap="goExport" hover-class="row-pressed">
-      <view class="export-entry-badge">XLSX</view>
-      <view class="export-entry-main">
-        <view class="export-entry-title">导出分类账单</view>
-        <view class="export-entry-copy">Excel 工作簿 · 分类明细 + 分类汇总</view>
-      </view>
-      <text class="export-entry-arrow">›</text>
-    </view>
-
     <view wx:for="{{months}}" wx:key="key" class="month-block">
       <view class="month-head">
         <text class="month-label display">{{item.label}}</text>

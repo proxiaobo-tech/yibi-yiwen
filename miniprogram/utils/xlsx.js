@@ -27,6 +27,17 @@ const SUMMARY_HEADERS = ['分类', '笔数', '支出(元)', '收入(元)', '不�
 const SUMMARY_WIDTHS = [22, 10, 16, 16, 16, 16];
 const FILE_NAME = '一笔一问_分类账单.xlsx';
 
+// 分类名会进入导出文件名。不同系统的文件名非法字符统一换成下划线，避免生成失败。
+function safeFileNamePart(name) {
+  let s = String(name === null || name === undefined ? '' : name).trim();
+  s = s.replace(/[\\/:*?"<>|\r\n\t]/g, '_').replace(/[. ]+$/g, '').slice(0, 30).trim();
+  return s || '分类';
+}
+
+function buildCategoryFileName(categoryName) {
+  return '一笔一问_' + safeFileNamePart(categoryName) + '_分类账单.xlsx';
+}
+
 function cleanField(value) {
   const s = String(value === null || value === undefined ? '' : value).trim();
   if (!s || s === '/' || s === '-') return '';
@@ -438,9 +449,10 @@ function buildClassifiedWorkbook(transactions, categories, options) {
     zipped[name] = fflate.strToU8(files[name]);
   });
   const bytes = fflate.zipSync(zipped, { level: 6 });
+  const fileName = opts.fileName || FILE_NAME;
   return {
     bytes,
-    fileName: FILE_NAME,
+    fileName,
     rowCount: list.length,
     summary: getSummaryData(list, categories || [])
   };
@@ -451,6 +463,8 @@ module.exports = {
   DETAIL_HEADERS,
   SUMMARY_HEADERS,
   FILE_NAME,
+  safeFileNamePart,
+  buildCategoryFileName,
   getDetailData,
   getSummaryData,
   buildClassifiedWorkbook,

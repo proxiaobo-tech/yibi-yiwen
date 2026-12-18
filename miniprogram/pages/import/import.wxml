@@ -73,7 +73,6 @@
       <text class="data-zone-title">本机数据</text>
       <text class="data-zone-meta">{{dayCount}} 天 · {{storedCount}} 笔 · 待分类 {{pendingCount}} 笔</text>
     </view>
-    <button class="btn btn-soft btn-block export-data-button" bindtap="goExport" hover-class="tap-dim">导出分类账单（.xlsx）</button>
     <button class="btn btn-ghost btn-block clear-button" bindtap="clearData" hover-class="tap-dim">清空本机账单记录</button>
     <view class="data-zone-note">清空只删除账单和分类结果，自定义分类目录会保留。账单仅保存在当前设备的微信缓存中；卸载、换设备或清除小程序缓存会丢失，请保留原始导出文件。</view>
   </view>

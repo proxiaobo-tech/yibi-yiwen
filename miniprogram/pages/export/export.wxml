@@ -1,10 +1,10 @@
 <view class="page export-page">
   <block wx:if="{{ready && hasData}}">
     <view class="export-head">
-      <view class="eyebrow export-eyebrow">EXPORT TO EXCEL</view>
-      <view class="export-title display">把理好的账，</view>
+      <view class="eyebrow export-eyebrow">EXPORT CATEGORY</view>
+      <view class="export-title display">把这一类，</view>
       <view class="export-title display export-title-second">带走。</view>
-      <view class="export-intro">生成一份真正的 .xlsx 工作簿。电脑 Excel、手机 WPS 都能打开。</view>
+      <view class="export-intro">把「{{category.name}}」里的账单，单独整理成一份 .xlsx 工作簿。</view>
     </view>
 
     <view class="file-hero">
@@ -18,36 +18,24 @@
         <text class="file-badge-text">XLSX</text>
       </view>
       <view class="file-main">
-        <view class="file-label">Excel 工作簿</view>
+        <view class="file-label">分类工作簿 · {{category.icon}} {{category.name}}</view>
         <view class="file-name">{{fileName}}</view>
-        <view class="file-meta">2 个工作表 · 分类明细 + 分类汇总</view>
+        <view class="file-meta">{{count}} 笔账单 · 分类明细 + 分类汇总</view>
       </view>
     </view>
 
-    <view class="scope-card card">
-      <view class="scope-head">
-        <view>
-          <view class="section-kicker">导出范围</view>
-          <view class="scope-title display">想带走哪些账？</view>
-        </view>
-        <view class="scope-instock"><text class="scope-instock-num num">{{totalCount}}</text><text> 笔在库</text></view>
+    <view class="totals card">
+      <view class="total-cell">
+        <view class="total-label">这一类</view>
+        <view class="total-value display num">{{count}}<text class="total-unit"> 笔</text></view>
       </view>
-      <view class="scope-list">
-        <view
-          wx:for="{{scopes}}"
-          wx:key="id"
-          class="scope-option {{selectedScope === item.id ? 'is-selected' : ''}} {{item.enabled ? '' : 'is-disabled'}}"
-          data-id="{{item.id}}"
-          bindtap="onSelectScope"
-          hover-class="{{item.enabled ? 'tap-dim' : 'none'}}"
-        >
-          <view class="scope-radio"><view class="scope-radio-dot"></view></view>
-          <view class="scope-main">
-            <view class="scope-name">{{item.title}}</view>
-            <view class="scope-desc">{{item.desc}}</view>
-          </view>
-          <text class="scope-count num">{{item.count}} 笔</text>
-        </view>
+      <view class="total-cell">
+        <view class="total-label">支出</view>
+        <view class="total-value display num">{{expenseText}}</view>
+      </view>
+      <view class="total-cell">
+        <view class="total-label">收入</view>
+        <view class="total-value total-value-income display num">{{incomeText}}</view>
       </view>
     </view>
 
@@ -56,16 +44,16 @@
       <view class="sheet-row">
         <view class="sheet-tag tone-teal">分类明细</view>
         <view class="sheet-info">
-          <view class="sheet-title">{{selectedCount}} 行交易明细</view>
-          <view class="sheet-desc">交易日期、时间、类型、对方、商品、收支、金额、支付方式、状态、分类、备注、交易单号、商户单号。</view>
+          <view class="sheet-title">{{count}} 行「{{category.name}}」交易</view>
+          <view class="sheet-desc">只包含这个分类的账单。交易日期、时间、类型、对方、商品、收支、金额、支付方式、状态、分类、备注、交易单号、商户单号。</view>
         </view>
       </view>
       <view class="sheet-divider"></view>
       <view class="sheet-row">
         <view class="sheet-tag tone-amber">分类汇总</view>
         <view class="sheet-info">
-          <view class="sheet-title">每个分类的账单小结</view>
-          <view class="sheet-desc">笔数、支出、收入、不计收支、收支净额，最后一行是合计。</view>
+          <view class="sheet-title">这一个分类的账单小结</view>
+          <view class="sheet-desc">导出时间、分类、笔数、支出、收入、不计收支、收支净额，最后一行是合计。</view>
         </view>
       </view>
       <view class="contents-note">
@@ -97,7 +85,7 @@
       <view class="export-privacy-mark">↗</view>
       <view class="export-privacy-main">
         <view class="export-privacy-title">文件只在本机生成</view>
-        <view class="export-privacy-copy">不上传、不经过服务器。每次导出都会更新本机的《{{fileName}}》，旧的那份会被覆盖；需要多份时，请先把发送出去的文件另存或改名。</view>
+        <view class="export-privacy-copy">不上传、不经过服务器。每次导出都会更新本机的《{{fileName}}》；重新导出同一分类会覆盖上一份，其他分类的文件不受影响。</view>
       </view>
     </view>
   </block>
@@ -113,10 +101,10 @@
           <view class="empty-file-line empty-file-line-short"></view>
         </view>
       </view>
-      <view class="eyebrow export-empty-eyebrow">NOTHING TO EXPORT YET</view>
-      <view class="export-empty-title display">还没有可以带走的账。</view>
-      <view class="export-empty-copy">先导入一份微信支付个人账单并分好类，再回来导出 Excel。分类结果会跟着账单一起写进工作簿。</view>
-      <button class="btn btn-primary btn-block" bindtap="goImport" hover-class="btn-primary-hover">去导入账单</button>
+      <view class="eyebrow export-empty-eyebrow">{{hasCategory ? 'EMPTY CATEGORY' : 'PICK A CATEGORY'}}</view>
+      <view class="export-empty-title display">{{hasCategory ? '「' + category.name + '」里还没有账单。' : '请从分类目录选择一个分类。'}}</view>
+      <view class="export-empty-copy">{{hasCategory ? '先去逐笔分类，把账单放进这个分类，再回来就能导出。' : '打开“分类”页，点开任意一个分类，里面会有导出选项。'}}</view>
+      <button class="btn btn-primary btn-block" bindtap="goCategories" hover-class="btn-primary-hover">{{hasCategory ? '回到分类目录' : '去分类目录'}}</button>
     </view>
   </block>
 </view>

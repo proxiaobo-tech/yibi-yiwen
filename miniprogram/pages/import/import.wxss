@@ -250,10 +250,6 @@ button.clear-button {
   font-weight: 500;
 }
 
-.export-data-button {
-  margin-bottom: 18rpx;
-}
-
 .data-zone-note {
   color: #9B9F94;
   font-size: 22rpx;

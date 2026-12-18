@@ -246,6 +246,67 @@
   padding: 0 32rpx;
 }
 
+.sheet-export {
+  align-items: center;
+  background: #E7F1EB;
+  border: 2rpx solid #CEE1D7;
+  border-radius: 26rpx;
+  display: flex;
+  margin-top: 4rpx;
+  margin-bottom: 4rpx;
+  padding: 18rpx 18rpx;
+}
+
+.sheet-export.is-empty {
+  opacity: 0.6;
+}
+
+.sheet-export-badge {
+  align-items: center;
+  background: #1B6B56;
+  border-radius: 18rpx;
+  color: #F5D680;
+  display: flex;
+  flex-shrink: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20rpx;
+  font-weight: 700;
+  height: 70rpx;
+  justify-content: center;
+  letter-spacing: 1rpx;
+  margin-right: 16rpx;
+  transform: rotate(-3deg);
+  width: 78rpx;
+}
+
+.sheet-export-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.sheet-export-title {
+  color: #1E5042;
+  font-size: 27rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sheet-export-copy {
+  color: #698276;
+  font-size: 21rpx;
+  line-height: 1.55;
+  margin-top: 4rpx;
+}
+
+.sheet-export-arrow {
+  color: #7A9C8C;
+  flex-shrink: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36rpx;
+  line-height: 1;
+  margin-left: 8rpx;
+}
+
 .sheet-label {
   color: #77857A;
   font-size: 23rpx;

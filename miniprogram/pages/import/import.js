@@ -161,9 +161,5 @@ Page({
         }
       }
     });
-  },
-
-  goExport() {
-    wx.navigateTo({ url: '/pages/export/export' });
   }
 });

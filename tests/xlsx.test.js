@@ -170,3 +170,34 @@ test('筛选后的子集只汇总子集；空数据拒绝生成', () => {
   assert.equal(xlsx.columnLetters(27), 'AA');
   assert.throws(() => xlsx.buildClassifiedWorkbook([], categories), /没有可以导出的账单/);
 });
+
+test('按分类导出：分类专属文件名、只含该分类明细与单分类汇总', () => {
+  const { all, categories } = setupClassified();
+  assert.equal(xlsx.buildCategoryFileName('餐饮'), '一笔一问_餐饮_分类账单.xlsx');
+  assert.equal(xlsx.buildCategoryFileName(' 咖啡/茶. '), '一笔一问_咖啡_茶_分类账单.xlsx');
+  assert.equal(xlsx.buildCategoryFileName('   '), '一笔一问_分类_分类账单.xlsx');
+  const food = all.filter((tx) => tx.categoryId === 'cat_food');
+  const fileName = xlsx.buildCategoryFileName('餐饮');
+  const out = xlsx.buildClassifiedWorkbook(food, categories, {
+    generatedAt: Date.UTC(2026, 11, 18, 2, 50, 0),
+    scopeLabel: '「餐饮」分类',
+    fileName
+  });
+  assert.equal(out.fileName, fileName);
+  assert.equal(out.rowCount, 4);
+  assert.deepEqual(out.summary.rows.map((g) => g.name), ['餐饮']);
+  assert.equal(out.summary.classifiedCount, 4);
+  assert.equal(out.summary.pendingCount, 0);
+  assert.equal(out.summary.totals.count, 4);
+  assert.equal(out.summary.totals.expenseCents, 7950);
+  const files = fflate.unzipSync(out.bytes);
+  const detailXml = fflate.strFromU8(files['xl/worksheets/sheet1.xml']);
+  const summaryXml = fflate.strFromU8(files['xl/worksheets/sheet2.xml']);
+  assert.equal((detailXml.match(/<row /g) || []).length, 5, '表头 1 行 + 餐饮 4 行');
+  assert.ok(detailXml.includes('示例咖啡店'));
+  assert.ok(!detailXml.includes('示例地铁'));
+  assert.ok(!detailXml.includes('待分类'));
+  assert.ok(summaryXml.includes('导出范围：「餐饮」分类'));
+  assert.ok(summaryXml.includes('共 4 笔（已分类 4 笔，待分类 0 笔）'));
+  assert.ok(!summaryXml.includes('交通出行'));
+});

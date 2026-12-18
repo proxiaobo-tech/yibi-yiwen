@@ -14,6 +14,7 @@ Page({
     sheetTitle: '新建分类',
     saving: false,
     error: '',
+    exportUsage: 0,
     form: { id: '', name: '', icon: '🍜', color: 'coral' }
   },
 
@@ -30,7 +31,11 @@ Page({
       _canUp: index > 0,
       _canDown: index < categories.length - 1
     }));
-    this.setData({ ready: true, categories: decorated, usedCount });
+    const next = { ready: true, categories: decorated, usedCount };
+    if (this.data.sheetOpen && this.data.editing) {
+      next.exportUsage = usage[this.data.form.id] || 0;
+    }
+    this.setData(next);
   },
 
   openNew() {
@@ -41,6 +46,7 @@ Page({
       sheetTitle: '新建分类',
       saving: false,
       error: '',
+      exportUsage: 0,
       form: { id: '', name: '', icon: '🍜', color: 'coral' }
     });
   },
@@ -49,6 +55,7 @@ Page({
     const id = e.currentTarget.dataset.id;
     const cat = store.getCategories().filter((item) => item.id === id)[0];
     if (!cat) return;
+    const usage = store.getCategoryUsage();
     this._saving = false;
     this.setData({
       sheetOpen: true,
@@ -56,6 +63,7 @@ Page({
       sheetTitle: '编辑分类',
       saving: false,
       error: '',
+      exportUsage: usage[cat.id] || 0,
       form: { id: cat.id, name: cat.name, icon: cat.icon, color: cat.color }
     });
   },
@@ -66,6 +74,17 @@ Page({
   },
 
   noop() {},
+
+  exportCategory() {
+    if (!this.data.editing || this._saving) return;
+    if (!this.data.exportUsage) {
+      wx.showToast({ title: '这个分类里还没有账单', icon: 'none' });
+      return;
+    }
+    wx.navigateTo({
+      url: '/pages/export/export?categoryId=' + encodeURIComponent(this.data.form.id)
+    });
+  },
 
   onNameInput(e) {
     this.setData({ 'form.name': e.detail.value, error: '' });
